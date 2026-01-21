@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Music</title>
+</head>
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById("bg-music");
+
+    // Load saved volume (default 50%)
+    const savedVolume = localStorage.getItem("musicVolume");
+    music.volume = savedVolume !== null ? savedVolume : 0.5;
+
+    // Try to play after first interaction
+    function tryPlay() {
+      music.play().catch(() => {});
+    }
+
+    document.addEventListener("click", tryPlay);
+    document.addEventListener("touchstart", tryPlay);
+
+    // Save volume changes
+    music.addEventListener("volumechange", () => {
+      localStorage.setItem("musicVolume", music.volume);
+    });
+  </script>
+
+</body>
+</html>
